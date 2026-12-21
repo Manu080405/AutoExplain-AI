@@ -10,7 +10,7 @@ from .dashboard import router as dashboard_router
 from .database import connect_db, close_db
 from .preprocessing import router as preprocessing_router
 from .training import router as training_router
-
+from .explainability import router as explainability_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -41,6 +41,7 @@ app.include_router(datasets_router, prefix="/datasets")
 app.include_router(dashboard_router)
 app.include_router(preprocessing_router)
 app.include_router(training_router)
+app.include_router(explainability_router)
 
 @app.get("/")
 async def root():
