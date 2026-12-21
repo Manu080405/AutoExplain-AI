@@ -47,16 +47,18 @@ def create_token(user_id: str) -> str:
     )
 
 
+
 def set_session(response: Response, user_id: str):
     response.set_cookie(
         key=COOKIE_NAME,
         value=create_token(user_id),
         httponly=True,
         secure=True,
-        samesite="none",
+        samesite="lax",
         max_age=ACCESS_TOKEN_MINUTES * 60,
         path="/",
     )
+
 
 async def current_user(request: Request):
     token = request.cookies.get(COOKIE_NAME)
@@ -177,14 +179,16 @@ async def get_me(user: dict = Depends(current_user)):
     return {"user": user}
 
 
+
 @router.post("/logout")
 async def logout(response: Response):
     response.delete_cookie(
         key=COOKIE_NAME,
         httponly=True,
         secure=True,
-        samesite="none",
+        samesite="lax",
         path="/",
     )
 
     return {"message": "Logged out successfully."}
+
