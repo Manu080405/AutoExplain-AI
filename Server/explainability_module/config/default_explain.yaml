@@ -1,0 +1,19 @@
+explain:
+  method: auto              # auto | shap | occlusion  (auto = shap if installed, else occlusion)
+  random_state: 42
+  background_size: 100      # rows of X_train used as the SHAP reference distribution
+  max_explain_samples: 200  # rows explained for global importance
+  max_evals_factor: 4       # SHAP permutation evaluations = factor * n_features
+  top_n_features: 8
+  n_error_examples: 3       # most-confidently-wrong test rows explained locally
+  reproduce_tolerance: 0.001
+
+thresholds:
+  minority_recall_warn: 0.70
+  overfit_gap_notice: 0.05
+  overfit_gap_warn: 0.10
+  cv_test_gap_sigma: 2.0
+  small_test_set: 300
+  baseline_lift_low: 0.05
+  dominant_feature_share: 0.50
+  ci_z: 1.96
